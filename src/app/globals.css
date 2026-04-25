@@ -1,0 +1,281 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Extralight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  --color-background-base: #0a0a0f;
+  --color-background-section: #10091a;
+  --color-background-alternate: #080d1a;
+  --color-background-elevated: rgba(16, 9, 26, 0.72);
+  --color-background-glass: rgba(16, 9, 26, 0.54);
+
+  --color-accent-violet: #7b2fff;
+  --color-accent-cyan: #00f0ff;
+  --color-accent-gold: #ffd700;
+
+  --color-text-primary: #ffffff;
+  --color-text-muted: #a0a0b0;
+  --color-text-highlight: #7b2fff;
+
+  --color-border-violet: rgba(123, 47, 255, 0.2);
+  --color-border-violet-strong: rgba(123, 47, 255, 0.42);
+  --color-border-cyan: rgba(0, 240, 255, 0.22);
+  --color-border-gold: rgba(255, 215, 0, 0.24);
+
+  --font-heading: "Clash Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-numbers: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --space-0: 0;
+  --space-px: 1px;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-section-y: clamp(5rem, 9vw, 9rem);
+  --space-page-x: clamp(1rem, 4vw, 4rem);
+  --space-container: min(100% - (var(--space-page-x) * 2), 76rem);
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+
+  --border-width-hairline: 1px;
+  --border-width-focus: 2px;
+  --border-glow-violet: var(--border-width-hairline) solid var(--color-border-violet);
+  --border-glow-violet-strong: var(--border-width-hairline) solid
+    var(--color-border-violet-strong);
+  --border-glow-cyan: var(--border-width-hairline) solid var(--color-border-cyan);
+  --border-glow-gold: var(--border-width-hairline) solid var(--color-border-gold);
+
+  --shadow-glow-violet: 0 0 28px rgba(123, 47, 255, 0.34),
+    0 0 72px rgba(123, 47, 255, 0.18);
+  --shadow-glow-cyan: 0 0 28px rgba(0, 240, 255, 0.3),
+    0 0 72px rgba(0, 240, 255, 0.16);
+  --shadow-glow-gold: 0 0 28px rgba(255, 215, 0, 0.28),
+    0 0 72px rgba(255, 215, 0, 0.14);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 60px rgba(0, 0, 0, 0.42), 0 0 48px rgba(123, 47, 255, 0.12);
+
+  --blur-glass: 24px;
+  --grain-opacity: 0.04;
+}
+
+@theme inline {
+  --color-tesseract-base: var(--color-background-base);
+  --color-tesseract-section: var(--color-background-section);
+  --color-tesseract-alternate: var(--color-background-alternate);
+  --color-tesseract-violet: var(--color-accent-violet);
+  --color-tesseract-cyan: var(--color-accent-cyan);
+  --color-tesseract-gold: var(--color-accent-gold);
+  --color-tesseract-primary: var(--color-text-primary);
+  --color-tesseract-muted: var(--color-text-muted);
+  --color-tesseract-highlight: var(--color-text-highlight);
+  --font-clash: var(--font-heading);
+  --font-inter: var(--font-body);
+  --font-space-grotesk: var(--font-numbers);
+  --spacing-tesseract-section: var(--space-section-y);
+  --spacing-tesseract-page: var(--space-page-x);
+  --radius-tesseract-card: var(--radius-md);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scrollbar-color: var(--color-accent-violet) #06060b;
+  scrollbar-width: thin;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--color-background-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  text-rendering: geometricprecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::selection {
+  background: rgba(123, 47, 255, 0.42);
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(123, 47, 255, 0.42);
+  color: var(--color-text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+::-webkit-scrollbar-track {
+  background: #06060b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-accent-violet), #4d1bb4);
+  border: 2px solid #06060b;
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 18px rgba(123, 47, 255, 0.38);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9966ff, var(--color-accent-violet));
+}
+
+@layer utilities {
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .grain::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+    opacity: var(--grain-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  .glass {
+    border-radius: var(--radius-md);
+    border: var(--border-glow-violet);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+      var(--color-background-glass);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  }
+
+  .glow-violet {
+    box-shadow: var(--shadow-glow-violet);
+  }
+
+  .glow-cyan {
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  .glow-gold {
+    box-shadow: var(--shadow-glow-gold);
+  }
+}
